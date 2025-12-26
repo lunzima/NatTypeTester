@@ -1,0 +1,79 @@
+# Visual Studio 缓存和设置文件
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# Visual Studio 2015/2017/2019/2022 缓存/索引
+.vscode/
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# 编译输出
+x64/
+Debug/
+Release/
+bin/
+obj/
+build/
+build-*/
+out/
+
+# WSL 和 Linux 构建输出
+build-linux/
+build-linux-debug/
+build-linux-wsl/
+NatTypeTester
+
+# CMake 缓存和生成文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+compile_commands.json
+CMakeUserPresets.json
+CPackConfig.cmake
+CPackSourceConfig.cmake
+_deps/
+
+# 第三方库和依赖
+packages/
+.vcpkg/
+.vcpkg-cache/
+external/
+deps/
+
+# IDE 临时文件
+*.tmp
+*.log
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 特定于项目的生成文件
+*.vcxproj.user
+*.vcxproj.filters
+*.csproj.user
+
+# Copilot 快照和历史记录
+CopilotSnapshots/
+copilot-chat/
+DocumentLayout.*.json
+
+# 文档生成输出
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# 测试文件
+test_wsl_build*
+*.test
+*.o
+*.obj
+*.exe.stackdump

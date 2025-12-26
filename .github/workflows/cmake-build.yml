@@ -1,0 +1,85 @@
+name: CMake Build
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master ]
+
+env:
+  BUILD_TYPE: Release
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+    
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build --config ${{env.BUILD_TYPE}}
+    
+    - name: Test
+      working-directory: ${{github.workspace}}/build/Release
+      run: ./NatTypeTester.exe --run-unit-tests
+    
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: NatTypeTester-Windows
+        path: ${{github.workspace}}/build/Release/NatTypeTester.exe
+
+  build-linux:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential cmake
+    
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+    
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build -j$(nproc)
+    
+    - name: Test
+      working-directory: ${{github.workspace}}/build
+      run: ./NatTypeTester --run-unit-tests
+    
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: NatTypeTester-Linux
+        path: ${{github.workspace}}/build/NatTypeTester
+
+  build-macos:
+    runs-on: macos-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Install dependencies
+      run: brew install cmake
+    
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/build -DCMAKE_BUILD_TYPE=${{env.BUILD_TYPE}}
+    
+    - name: Build
+      run: cmake --build ${{github.workspace}}/build -j$(sysctl -n hw.ncpu)
+    
+    - name: Test
+      working-directory: ${{github.workspace}}/build
+      run: ./NatTypeTester --run-unit-tests
+    
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: NatTypeTester-macOS
+        path: ${{github.workspace}}/build/NatTypeTester
